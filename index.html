@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>أسنانك | نظام العيادات — حجز ومتابعة</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--p:#0f766e;--pd:#115e59;--pl:#ccfbf1;--bg:#f2f6f6;--ink:#12212b;--mut:#5b6b73;--red:#dc2626;--amber:#d97706;--green:#16a34a;--blue:#2563eb;--line:#e2e8f0}
+html{scroll-behavior:smooth}
+body{font-family:'Tajawal',system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.7;padding-bottom:24px}
+a{color:var(--p);text-decoration:none}
+.wrap{max-width:760px;margin:0 auto;padding:0 14px}
+.demobar{background:#0b1f22;color:#d7f5ef;font-size:13px;padding:8px 12px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;position:sticky;top:0;z-index:50}
+.demobar b{color:#fff}
+.demobar .db-btns{margin-inline-start:auto;display:flex;gap:6px;flex-wrap:wrap}
+.demobar a,.demobar button{background:#134e4a;color:#fff;border:0;border-radius:8px;padding:4px 10px;font-family:inherit;font-size:12px;cursor:pointer}
+.demobar a:hover,.demobar button:hover{background:#0f766e}
+.hero{background:linear-gradient(160deg,#0f766e,#115e59 60%,#0b3f3b);color:#fff;padding:34px 18px 42px;border-radius:0 0 26px 26px;text-align:center}
+.hero .mark{font-size:44px}
+.hero h1{font-size:30px;font-weight:800;margin:6px 0 2px}
+.hero p{opacity:.92;font-size:15px}
+.hero .brs{margin-top:8px;font-size:13px;opacity:.85}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;margin:14px 0;box-shadow:0 1px 3px rgba(15,40,40,.05)}
+.card h3{font-size:17px;font-weight:800;margin-bottom:8px}
+.mut{color:var(--mut);font-size:13px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:560px){.grid2{grid-template-columns:1fr}}
+.branch-card{display:block;background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:16px;color:var(--ink);transition:.15s}
+.branch-card:hover{border-color:var(--p);box-shadow:0 4px 14px rgba(15,118,110,.12)}
+.branch-card .bn{font-weight:800;font-size:16px}
+.branch-card .ba{color:var(--mut);font-size:13px;margin-top:2px}
+.branch-card .bh{color:var(--p);font-size:13px;margin-top:6px;font-weight:700}
+.btn{display:inline-block;background:var(--p);color:#fff;border:0;border-radius:12px;padding:11px 20px;font-family:inherit;font-size:15px;font-weight:700;cursor:pointer;text-align:center}
+.btn:hover{background:var(--pd)}
+.btn.big{width:100%;padding:14px;font-size:16px}
+.btn.ghost{background:#fff;color:var(--p);border:1.5px solid var(--p)}
+.btn.gray{background:#eef2f3;color:var(--ink)}
+.btn.red{background:var(--red)}
+.btn.sm{padding:6px 12px;font-size:13px;border-radius:9px}
+.btnrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+label{display:block;font-size:13px;font-weight:700;margin:12px 0 4px}
+input,select,textarea{width:100%;padding:11px 12px;border:1.5px solid var(--line);border-radius:11px;font-family:inherit;font-size:15px;background:#fff}
+input:focus,select:focus{outline:2px solid var(--pl);border-color:var(--p)}
+.days{display:flex;gap:8px;overflow-x:auto;padding:4px 0 8px}
+.day{min-width:74px;text-align:center;background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:8px 6px;cursor:pointer;font-size:13px}
+.day.on{background:var(--p);color:#fff;border-color:var(--p)}
+.day .dn{font-weight:800}
+.slots{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:6px}
+@media(max-width:480px){.slots{grid-template-columns:repeat(3,1fr)}}
+.slot{background:#fff;border:1.5px solid var(--line);border-radius:10px;padding:8px 4px;text-align:center;font-size:14px;font-weight:700;cursor:pointer}
+.slot.on{background:var(--p);color:#fff;border-color:var(--p)}
+.slot.taken{background:#f1f5f9;color:#b6c2c9;cursor:not-allowed;text-decoration:line-through}
+.badge{display:inline-block;font-size:12px;font-weight:700;border-radius:99px;padding:2px 10px}
+.b-booked{background:#e0f2fe;color:#0369a1}
+.b-confirmed{background:#dbeafe;color:#1d4ed8}
+.b-completed{background:#dcfce7;color:#15803d}
+.b-noshow{background:#fef3c7;color:#b45309}
+.b-cancelled{background:#fee2e2;color:#b91c1c}
+.appt{display:flex;gap:10px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:10px}
+.appt .tm{font-weight:800;color:var(--p);min-width:62px;font-size:15px}
+.appt .inf{flex:1}
+.appt .nm{font-weight:800;font-size:15px}
+.appt .acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.appt .acts button{border:1px solid var(--line);background:#f8fafc;border-radius:8px;padding:4px 10px;font-family:inherit;font-size:12px;font-weight:700;cursor:pointer}
+.appt .acts button:hover{background:var(--pl);border-color:var(--p)}
+.appt .acts button.danger:hover{background:#fee2e2;border-color:var(--red);color:var(--red)}
+.tabs{display:flex;gap:8px;margin:14px 0;flex-wrap:wrap}
+.tab{background:#fff;border:1.5px solid var(--line);border-radius:99px;padding:7px 16px;font-size:14px;font-weight:700;cursor:pointer;color:var(--ink)}
+.tab.on{background:var(--p);color:#fff;border-color:var(--p)}
+.anav{display:flex;gap:4px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:4px;margin:14px 0;overflow-x:auto}
+.anav a{flex:1;text-align:center;padding:9px 10px;border-radius:10px;font-size:14px;font-weight:700;color:var(--mut);white-space:nowrap}
+.anav a.on{background:var(--p);color:#fff}
+.stat{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px;text-align:center}
+.stat .v{font-size:20px;font-weight:800;color:var(--pd)}
+.stat .k{font-size:12px;color:var(--mut)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0}
+@media(max-width:480px){.stats{grid-template-columns:repeat(2,1fr)}}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:8px 6px;text-align:right;border-bottom:1px solid var(--line)}
+th{color:var(--mut);font-size:12px}
+.tblwrap{overflow-x:auto;background:#fff;border:1px solid var(--line);border-radius:14px;padding:4px 10px}
+.pos{color:var(--green);font-weight:800}
+.neg{color:var(--red);font-weight:800}
+.mback{position:fixed;inset:0;background:rgba(10,25,28,.5);z-index:100;display:flex;align-items:flex-end;justify-content:center;padding:0}
+@media(min-width:640px){.mback{align-items:center;padding:20px}}
+.modal{background:#fff;width:100%;max-width:520px;max-height:92vh;overflow-y:auto;border-radius:20px 20px 0 0;padding:18px}
+@media(min-width:640px){.modal{border-radius:20px}}
+.modal h3{margin-bottom:6px}
+.svc-pick{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin-bottom:6px;cursor:pointer}
+.svc-pick input{width:auto}
+.svc-pick .sp{margin-inline-start:auto;font-weight:800;color:var(--pd)}
+#toast{position:fixed;bottom:18px;right:50%;transform:translateX(50%);background:#0b1f22;color:#fff;padding:10px 20px;border-radius:99px;font-size:14px;font-weight:700;z-index:200;opacity:0;pointer-events:none;transition:.25s}
+#toast.show{opacity:1}
+.confirm-hero{background:linear-gradient(160deg,#16a34a,#15803d);color:#fff;border-radius:20px;padding:26px 18px;text-align:center;margin-top:16px}
+.confirm-hero .code{background:#fff;color:#15803d;font-size:24px;font-weight:800;border-radius:12px;display:inline-block;padding:8px 22px;margin-top:10px;letter-spacing:1px}
+.dtnav{display:flex;gap:8px;align-items:center;margin:10px 0}
+.dtnav button{background:#fff;border:1.5px solid var(--line);border-radius:10px;padding:6px 14px;font-family:inherit;font-weight:800;cursor:pointer;color:var(--p)}
+.dtnav .cur{font-weight:800}
+.footer{text-align:center;color:var(--mut);font-size:12px;margin-top:26px}
+.footer b{color:var(--pd)}
+.svc-row{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px dashed var(--line);font-size:14px}
+.svc-row b{color:var(--pd)}
+.kv{display:flex;justify-content:space-between;font-size:14px;padding:5px 0}
+.kv b{color:var(--pd)}
+.notice{background:#fffbeb;border:1px solid #fde68a;border-radius:12px;padding:10px 14px;font-size:13px;color:#92400e;margin:10px 0}
+</style>
+</head>
+<body>
+<div class="demobar">
+  <span>ديمو تفاعلي من <b>Datrix</b> — البيانات تجريبية</span>
+  <span class="db-btns">
+    <a href="#/">واجهة العميل</a>
+    <a href="#/admin">لوحة الإدارة</a>
+    <button onclick="App.resetData()">إعادة تعيين البيانات</button>
+  </span>
+</div>
+<div id="app"></div>
+<div id="modalRoot"></div>
+<div id="toast"></div>
+<script>
+'use strict';
+const LS_KEY='asnanak_db_v1';
+const $=s=>document.querySelector(s);
+const $$=s=>Array.from(document.querySelectorAll(s));
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money=n=>Math.round(Number(n)||0).toLocaleString('en-US')+' ج.م';
+const DAYS=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+const MONTHS=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+function dstr(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function todayStr(){return dstr(new Date())}
+function addDays(s,n){const d=new Date(s+'T12:00:00');d.setDate(d.getDate()+n);return dstr(d)}
+function fmtD(s){const d=new Date(s+'T12:00:00');return DAYS[d.getDay()]+' '+d.getDate()+' '+MONTHS[d.getMonth()]}
+function fmtT(t){let[h,m]=t.split(':').map(Number);const ap=h>=12?'م':'ص';h=h%12||12;return h+':'+String(m).padStart(2,'0')+' '+ap}
+function uid(p){return p+'_'+Math.random().toString(36).slice(2,9)}
+function save(){localStorage.setItem(LS_KEY,JSON.stringify(db))}
+function load(){try{db=JSON.parse(localStorage.getItem(LS_KEY))}catch(e){db=null}if(!db||!db.patients||!db.appointments){db=seed();save()}}
+const SLOT_TIMES=['12:00','12:30','13:00','13:30','14:00','14:30','15:00','15:30','16:00','16:30','17:00','17:30','18:00','18:30','19:00','19:30','20:00','20:30','21:00','21:30'];
+
+function seed(){
+  const t=todayStr();
+  const branches=[
+    {id:'smouha',name:'فرع سموحة',short:'سموحة',address:'١٥ ش فيكتور عمانويل، سموحة، الإسكندرية',phone:'03 429 7730',hours:'يوميًا من 12 ظهرًا لـ 10 مساءً'},
+    {id:'raml',name:'فرع محطة الرمل',short:'محطة الرمل',address:'٤٢ ش صفية زغلول، محطة الرمل، الإسكندرية',phone:'03 486 2214',hours:'يوميًا من 12 ظهرًا لـ 10 مساءً'}
+  ];
+  const doctors=[
+    {id:'d1',name:'د. أحمد الشناوي',branch:'smouha',spec:'تركيبات وتجميل أسنان'},
+    {id:'d2',name:'د. سارة عبد العزيز',branch:'smouha',spec:'تقويم وأسنان أطفال'},
+    {id:'d3',name:'د. محمد فوزي',branch:'raml',spec:'علاج جذور وأعصاب'},
+    {id:'d4',name:'د. هبة السيد',branch:'raml',spec:'حشو وتجميل'}
+  ];
+  const services=[
+    {id:'s1',name:'كشف وتشخيص',price:300,dur:30},
+    {id:'s2',name:'تنظيف وتلميع',price:550,dur:40},
+    {id:'s3',name:'حشو عادي',price:750,dur:40},
+    {id:'s4',name:'حشو ضوئي (كومبوزيت)',price:950,dur:45},
+    {id:'s5',name:'سحب عصب (جلسة)',price:2500,dur:60},
+    {id:'s6',name:'تركيب تاج زيركون',price:4500,dur:60},
+    {id:'s7',name:'خلع سن',price:650,dur:30},
+    {id:'s8',name:'خلع ضرس عقل',price:1500,dur:45},
+    {id:'s9',name:'تبييض أسنان',price:3200,dur:60},
+    {id:'s10',name:'أشعة بانوراما',price:400,dur:15},
+    {id:'s11',name:'متابعة تقويم (قسط شهري)',price:2000,dur:30},
+    {id:'s12',name:'زراعة سن',price:15000,dur:90}
+  ];
+  const P=[['أحمد عبد الرحمن السيد','01012348765'],['منى الشاذلي','01114987654'],['كريم مصطفى علي','01227654321'],
+    ['هدير سامي فؤاد','01098776123'],['محمد الجندي','01556123789'],['سارة إبراهيم حسن','01122987654'],
+    ['عمر فاروق النجار','01033876543'],['نورهان عادل','01277234987'],['ياسمين طارق','01044987221'],
+    ['خالد عبد العزيز','01155346789'],['رنا محمود شلبي','01066123876'],['إسلام رضوان','01511987234'],
+    ['دينا سمير','01288674521'],['طارق حمودة','01022654178']];
+  const patients=P.map((p,i)=>({id:'p'+(i+1),name:p[0],phone:p[1],created:addDays(t,-30-i)}));
+  // appointments: [dayOffset, time, branchIdx, doctorIdx(in branch), svcId, patientIdx, status]
+  const A=[
+    [-9,'13:00',0,0,'s2',0,'completed'],[-9,'17:30',1,2,'s1',4,'completed'],
+    [-8,'12:30',0,1,'s11',5,'completed'],[-8,'18:00',1,3,'s4',1,'completed'],[-8,'19:30',0,0,'s10',7,'completed'],
+    [-7,'14:00',1,2,'s5',2,'completed'],[-7,'16:00',0,1,'s9',8,'completed'],
+    [-6,'12:00',0,0,'s7',9,'completed'],[-6,'18:30',1,3,'s3',10,'completed'],[-6,'20:00',1,2,'s1',11,'completed'],
+    [-5,'13:30',0,1,'s4',3,'completed'],[-5,'19:00',1,2,'s6',6,'completed'],
+    [-4,'15:00',0,0,'s5',12,'completed'],[-4,'17:00',1,3,'s2',13,'completed'],
+    [-3,'12:30',0,1,'s11',5,'completed'],[-3,'18:00',1,2,'s8',4,'completed'],[-3,'20:30',0,0,'s1',7,'noshow'],
+    [-2,'14:30',0,0,'s6',0,'completed'],[-2,'16:30',1,3,'s9',8,'completed'],[-2,'19:00',0,1,'s3',10,'cancelled'],
+    [-1,'12:00',0,0,'s2',1,'completed'],[-1,'13:00',0,1,'s4',3,'completed'],[-1,'17:30',1,2,'s5',12,'completed'],[-1,'20:00',1,3,'s1',11,'completed'],
+    [0,'12:00',0,0,'s1',13,'completed'],[0,'12:30',0,1,'s11',5,'completed'],[0,'13:30',1,2,'s4',10,'confirmed'],
+    [0,'15:00',0,0,'s7',9,'confirmed'],[0,'16:00',1,3,'s2',6,'booked'],[0,'17:30',0,1,'s9',8,'booked'],
+    [0,'18:30',1,2,'s1',2,'booked'],[0,'19:30',0,0,'s5',12,'booked'],[0,'20:30',1,3,'s3',4,'booked'],
+    [1,'12:30',0,0,'s2',0,'booked'],[1,'14:00',1,2,'s5',6,'booked'],[1,'18:00',0,1,'s4',7,'booked'],[1,'19:00',1,3,'s10',13,'booked'],
+    [2,'13:00',0,1,'s11',5,'booked'],[2,'17:00',1,2,'s8',11,'booked'],
+    [3,'12:00',0,0,'s9',3,'booked'],[3,'18:30',1,3,'s2',1,'booked'],
+    [4,'16:00',0,1,'s1',8,'booked']
+  ];
+  const appointments=[];const visits=[];const payments=[];let codeN=1001;
+  A.forEach((a,i)=>{
+    const [off,tm,bi,di,svc,pi,st]=a;
+    const br=branches[bi].id;const doc=doctors.filter(d=>d.branch===br)[di]||doctors.find(d=>d.branch===br);
+    const ap={id:'a'+(i+1),code:'ASN-'+(codeN++),patientId:patients[pi].id,branch:br,doctorId:doc.id,serviceId:svc,date:addDays(t,off),time:tm,status:st};
+    appointments.push(ap);
+    if(st==='completed'){
+      const s=services.find(x=>x.id===svc);
+      const items=[{serviceId:s.id,name:s.name,price:s.price}];
+      if(i%3===0&&svc!=='s10')items.push({serviceId:'s10',name:'أشعة بانوراما',price:400});
+      if(svc==='s1')items.push({serviceId:'s3',name:'حشو عادي',price:750});
+      const total=items.reduce((x,y)=>x+y.price,0);
+      const v={id:'v'+(i+1),patientId:ap.patientId,appointmentId:ap.id,branch:br,date:ap.date,items,total,note:''};
+      visits.push(v);
+      const r=i%4;
+      if(r===0||r===2){payments.push({id:'pay'+(i+1),patientId:ap.patientId,visitId:v.id,branch:br,date:ap.date,amount:total,method:r===0?'كاش':'فودافون كاش'});}
+      else if(r===1){payments.push({id:'pay'+(i+1),patientId:ap.patientId,visitId:v.id,branch:br,date:ap.date,amount:Math.round(total/2),method:'انستاباي'});}
+    }
+  });
+  const expenses=[
+    {id:'e1',branch:'smouha',date:addDays(t,-8),title:'مستهلكات حشو وتخدير',amount:1450,cat:'مستهلكات'},
+    {id:'e2',branch:'raml',date:addDays(t,-8),title:'معمل الأسنان — تركيبات زيركون',amount:3200,cat:'معمل'},
+    {id:'e3',branch:'smouha',date:addDays(t,-6),title:'رواتب المساعدين (أسبوع)',amount:2400,cat:'رواتب'},
+    {id:'e4',branch:'raml',date:addDays(t,-6),title:'رواتب المساعدين (أسبوع)',amount:2400,cat:'رواتب'},
+    {id:'e5',branch:'smouha',date:addDays(t,-5),title:'قفازات وماسكات واستيريلايزر',amount:780,cat:'مستهلكات'},
+    {id:'e6',branch:'raml',date:addDays(t,-4),title:'صيانة جهاز الأشعة',amount:1200,cat:'صيانة'},
+    {id:'e7',branch:'smouha',date:addDays(t,-3),title:'معمل الأسنان — طبعات',amount:950,cat:'معمل'},
+    {id:'e8',branch:'raml',date:addDays(t,-2),title:'مستهلكات تبييض',amount:1600,cat:'مستهلكات'},
+    {id:'e9',branch:'smouha',date:addDays(t,-1),title:'فاتورة كهرباء',amount:1350,cat:'مرافق'},
+    {id:'e10',branch:'raml',date:addDays(t,-1),title:'معمل الأسنان — تلبيسة',amount:2100,cat:'معمل'},
+    {id:'e11',branch:'smouha',date:addDays(t,0),title:'تعقيم وأدوات يومية',amount:320,cat:'مستهلكات'}
+  ];
+  return {branches,doctors,services,patients,appointments,visits,payments,expenses};
+}
+let db=null;load();
+
+const svc=id=>db.services.find(s=>s.id===id);
+const pat=id=>db.patients.find(p=>p.id===id);
+const doc=id=>db.doctors.find(d=>d.id===id);
+const brn=id=>db.branches.find(b=>b.id===id);
+const appt=id=>db.appointments.find(a=>a.id===id);
+const STATUS={booked:'محجوز',confirmed:'مؤكد',completed:'تمت الزيارة',noshow:'لم يحضر',cancelled:'ملغي'};
+function takenSlots(branch,date){return db.appointments.filter(a=>a.branch===branch&&a.date===date&&['booked','confirmed','completed'].includes(a.status)).map(a=>a.time)}
+function patientTotals(pid){
+  const vt=db.visits.filter(v=>v.patientId===pid).reduce((s,v)=>s+v.total,0);
+  const pd=db.payments.filter(p=>p.patientId===pid).reduce((s,p)=>s+p.amount,0);
+  return {treat:vt,paid:pd,rem:vt-pd};
+}
+function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('show');clearTimeout(t._tm);t._tm=setTimeout(()=>t.classList.remove('show'),2200)}
+function openModal(html){$('#modalRoot').innerHTML='<div class="mback" onclick="if(event.target===this)App.closeModal()"><div class="modal">'+html+'</div></div>'}
+const App={};
+App.closeModal=function(){$('#modalRoot').innerHTML=''};
+App.go=h=>{location.hash=h};
+App.resetData=function(){if(confirm('إعادة تعيين كل البيانات التجريبية؟')){localStorage.removeItem(LS_KEY);load();route();toast('تمت إعادة التعيين')}};
+// ---------- Patient views ----------
+let bk={branch:null,service:null,doctor:'any',date:null,time:null};
+function vHome(){
+  return `<div class="hero">
+    <div class="mark">🦷</div>
+    <h1>عيادات أسنانك</h1>
+    <p>احجز ميعادك أونلاين في دقيقة — من غير مكالمات ولا انتظار</p>
+    <div class="brs">فرعين في الإسكندرية: سموحة · محطة الرمل</div>
+  </div>
+  <div class="wrap">
+    <div class="card" style="margin-top:-24px;position:relative">
+      <h3>اختار الفرع الأقرب ليك</h3>
+      <div class="grid2" style="margin-top:8px">
+        ${db.branches.map(b=>`<a class="branch-card" href="#/book/${b.id}">
+          <div class="bn">📍 ${esc(b.name)}</div>
+          <div class="ba">${esc(b.address)}</div>
+          <div class="bh">${esc(b.hours)} · ☎ ${esc(b.phone)}</div>
+        </a>`).join('')}
+      </div>
+    </div>
+    <div class="card">
+      <h3>عندك حجز قبل كده؟</h3>
+      <p class="mut">ادخل برقم موبايلك وشوف مواعيدك وزياراتك وحسابك: اللي دفعته واللي فاضل عليك.</p>
+      <div class="btnrow"><a class="btn ghost" href="#/me">حجوزاتي وحسابي</a></div>
+    </div>
+    <div class="card">
+      <h3>خدماتنا وأسعارنا</h3>
+      ${db.services.map(s=>`<div class="svc-row"><span>${esc(s.name)}</span><b>${money(s.price)}</b></div>`).join('')}
+    </div>
+    <div class="footer">تطوير <b>Datrix</b> · داتركس للسيستمات والمواقع</div>
+  </div>`;
+}
+function vBook(branchId){
+  const b=brn(branchId);if(!b)return vHome();
+  if(bk.branch!==branchId){bk={branch:branchId,service:null,doctor:'any',date:null,time:null}}
+  const t=todayStr();
+  const days=[...Array(10)].map((_,i)=>addDays(t,i));
+  const docs=db.doctors.filter(d=>d.branch===branchId);
+  let slotsHtml='';
+  if(bk.date){
+    const taken=takenSlots(branchId,bk.date);
+    const isToday=bk.date===t;
+    const now=new Date();const nowMin=now.getHours()*60+now.getMinutes();
+    slotsHtml='<div class="slots">'+SLOT_TIMES.map(tm=>{
+      const [h,m]=tm.split(':').map(Number);
+      const past=isToday&&(h*60+m)<=nowMin+20;
+      const tk=taken.includes(tm)||past;
+      return `<div class="slot ${tk?'taken':''} ${bk.time===tm?'on':''}" ${tk?'':`onclick="App.pickTime('${tm}')"`}>${fmtT(tm)}</div>`;
+    }).join('')+'</div>';
+  }
+  return `<div class="wrap" style="padding-top:14px">
+    <a href="#/" class="mut">→ رجوع</a>
+    <div class="card">
+      <h3>حجز ميعاد — ${esc(b.name)}</h3>
+      <p class="mut">${esc(b.address)} · ${esc(b.hours)}</p>
+      <label>١) اختار الخدمة</label>
+      <select onchange="App.pickSvc(this.value)">
+        <option value="">— اختار الخدمة —</option>
+        ${db.services.map(s=>`<option value="${s.id}" ${bk.service===s.id?'selected':''}>${esc(s.name)} — ${money(s.price)}</option>`).join('')}
+      </select>
+      <label>٢) الدكتور (اختياري)</label>
+      <select onchange="App.pickDoc(this.value)">
+        <option value="any">أي دكتور متاح</option>
+        ${docs.map(d=>`<option value="${d.id}" ${bk.doctor===d.id?'selected':''}>${esc(d.name)} — ${esc(d.spec)}</option>`).join('')}
+      </select>
+      <label>٣) اختار اليوم</label>
+      <div class="days">
+        ${days.map(d=>{const dt=new Date(d+'T12:00:00');return `<div class="day ${bk.date===d?'on':''}" onclick="App.pickDate('${d}')"><div>${DAYS[dt.getDay()]}</div><div class="dn">${dt.getDate()} ${MONTHS[dt.getMonth()]}</div></div>`}).join('')}
+      </div>
+      ${bk.date?`<label>٤) اختار الميعاد المتاح</label>${slotsHtml}`:''}
+      <div id="bkform" style="display:${bk.time?'block':'none'}">
+        <label>الاسم بالكامل</label>
+        <input id="bkname" placeholder="مثال: أحمد عبد الرحمن">
+        <label>رقم الموبايل</label>
+        <input id="bkphone" inputmode="numeric" maxlength="11" placeholder="01xxxxxxxxx">
+        <div class="btnrow"><button class="btn big" onclick="App.submitBooking()">تأكيد الحجز</button></div>
+      </div>
+    </div>
+  </div>`;
+}
+App.pickSvc=v=>{bk.service=v;render()};
+App.pickDoc=v=>{bk.doctor=v};
+App.pickDate=d=>{bk.date=d;bk.time=null;render()};
+App.pickTime=tm=>{bk.time=tm;render();setTimeout(()=>{const f=$('#bkform');if(f)f.scrollIntoView({behavior:'smooth',block:'center'})},50)};
+App.submitBooking=function(){
+  const name=($('#bkname').value||'').trim();
+  const phone=($('#bkphone').value||'').trim();
+  if(!bk.service){toast('اختار الخدمة الأول');return}
+  if(!bk.date||!bk.time){toast('اختار اليوم والميعاد');return}
+  if(name.length<5){toast('اكتب الاسم بالكامل');return}
+  if(!/^01[0-9]{9}$/.test(phone)){toast('رقم الموبايل لازم يكون 11 رقم ويبدأ بـ 01');return}
+  if(takenSlots(bk.branch,bk.date).includes(bk.time)){toast('الميعاد ده اتحجز للأسف — اختار ميعاد تاني');render();return}
+  let p=db.patients.find(x=>x.phone===phone);
+  if(!p){p={id:uid('p'),name,phone,created:todayStr()};db.patients.push(p)}
+  else if(p.name!==name){p.name=name}
+  const docId=bk.doctor==='any'?db.doctors.find(d=>d.branch===bk.branch).id:bk.doctor;
+  const code='ASN-'+(1000+db.appointments.length+Math.floor(Math.random()*9)+1);
+  const a={id:uid('a'),code,patientId:p.id,branch:bk.branch,doctorId:docId,serviceId:bk.service,date:bk.date,time:bk.time,status:'booked'};
+  db.appointments.push(a);save();
+  location.hash='#/done/'+a.id;
+};
+function vDone(apptId){
+  const a=appt(apptId);if(!a)return vHome();
+  const p=pat(a.patientId),s=svc(a.serviceId),d=doc(a.doctorId),b=brn(a.branch);
+  return `<div class="wrap">
+    <div class="confirm-hero">
+      <div style="font-size:40px">✅</div>
+      <h2 style="margin-top:4px">تم الحجز بنجاح!</h2>
+      <div>كود الحجز بتاعك:</div>
+      <div class="code">${esc(a.code)}</div>
+      <div class="mut" style="color:#d1fae5;margin-top:10px;font-size:13px">احتفظ بالكود — هتحتاجه عند الاستقبال</div>
+    </div>
+    <div class="card">
+      <h3>تفاصيل الميعاد</h3>
+      <div class="kv"><span>الاسم</span><b>${esc(p.name)}</b></div>
+      <div class="kv"><span>الفرع</span><b>${esc(b.name)}</b></div>
+      <div class="kv"><span>الخدمة</span><b>${esc(s.name)} (${money(s.price)})</b></div>
+      <div class="kv"><span>الدكتور</span><b>${esc(d.name)}</b></div>
+      <div class="kv"><span>اليوم</span><b>${fmtD(a.date)}</b></div>
+      <div class="kv"><span>الميعاد</span><b>${fmtT(a.time)}</b></div>
+      <div class="notice">تقدر تشوف ميعادك وتتابع حسابك في أي وقت من «حجوزاتي وحسابي» برقم موبايلك.</div>
+      <div class="btnrow">
+        <a class="btn" href="#/me/${p.phone}">حجوزاتي وحسابي</a>
+        <a class="btn ghost" href="#/">الرئيسية</a>
+      </div>
+    </div>
+  </div>`;
+}
+function vMe(phone){
+  if(!phone){
+    return `<div class="wrap" style="padding-top:14px">
+      <a href="#/" class="mut">→ رجوع</a>
+      <div class="card">
+        <h3>حجوزاتي وحسابي</h3>
+        <p class="mut">اكتب رقم الموبايل اللي حجزت بيه.</p>
+        <label>رقم الموبايل</label>
+        <input id="mephone" inputmode="numeric" maxlength="11" placeholder="01xxxxxxxxx">
+        <div class="btnrow"><button class="btn big" onclick="App.lookup()">عرض</button></div>
+      </div>
+    </div>`;
+  }
+  const p=db.patients.find(x=>x.phone===phone);
+  if(!p){
+    return `<div class="wrap" style="padding-top:14px"><div class="card"><h3>مفيش حساب بالرقم ده</h3><p class="mut">لو أول مرة، احجز ميعاد جديد وسيحفظ حسابك تلقائيًا.</p><div class="btnrow"><a class="btn" href="#/">حجز ميعاد</a><a class="btn ghost" href="#/me">رقم تاني</a></div></div></div>`;
+  }
+  const tt=patientTotals(p.id);
+  const t=todayStr();
+  const aps=db.appointments.filter(a=>a.patientId===p.id&&a.status!=='cancelled').sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time));
+  const upcoming=aps.filter(a=>a.date>=t&&['booked','confirmed'].includes(a.status));
+  const vs=db.visits.filter(v=>v.patientId===p.id).sort((a,b)=>b.date.localeCompare(a.date));
+  const pays=db.payments.filter(x=>x.patientId===p.id).sort((a,b)=>b.date.localeCompare(a.date));
+  return `<div class="wrap" style="padding-top:14px">
+    <a href="#/me" class="mut">→ رقم تاني</a>
+    <div class="card"><h3>أهلًا ${esc(p.name)} 👋</h3><p class="mut">${esc(p.phone)}</p></div>
+    <div class="stats">
+      <div class="stat"><div class="v">${money(tt.treat)}</div><div class="k">إجمالي العلاج</div></div>
+      <div class="stat"><div class="v pos">${money(tt.paid)}</div><div class="k">المدفوع</div></div>
+      <div class="stat"><div class="v ${tt.rem>0?'neg':'pos'}">${money(tt.rem)}</div><div class="k">المتبقي عليك</div></div>
+    </div>
+    ${upcoming.length?`<div class="card"><h3>مواعيدك الجاية</h3>${upcoming.map(a=>`
+      <div class="appt"><div class="tm">${fmtT(a.time)}</div><div class="inf">
+        <div class="nm">${esc(svc(a.serviceId).name)}</div>
+        <div class="mut">${fmtD(a.date)} · ${esc(brn(a.branch).name)} · ${esc(doc(a.doctorId).name)}</div>
+        <div class="mut">كود الحجز: <b>${esc(a.code)}</b> · <span class="badge b-${a.status}">${STATUS[a.status]}</span></div>
+      </div></div>`).join('')}</div>`:''}
+    <div class="card"><h3>زياراتك وعلاجك</h3>
+      ${vs.length?vs.map(v=>`
+        <div style="border-bottom:1px dashed var(--line);padding:8px 0">
+          <div class="kv"><span><b>${fmtD(v.date)}</b> · ${esc(brn(v.branch).name)}</span><b>${money(v.total)}</b></div>
+          ${v.items.map(it=>`<div class="mut" style="padding-inline-start:10px">• ${esc(it.name)} — ${money(it.price)}</div>`).join('')}
+        </div>`).join(''):'<p class="mut">لسه مفيش زيارات مسجلة.</p>'}
+    </div>
+    <div class="card"><h3>مدفوعاتك</h3>
+      ${pays.length?pays.map(x=>`<div class="kv"><span>${fmtD(x.date)} · ${esc(x.method)}</span><b class="pos">${money(x.amount)}</b></div>`).join(''):'<p class="mut">مفيش مدفوعات مسجلة.</p>'}
+      ${tt.rem>0?`<div class="notice">المتبقي عليك ${money(tt.rem)} — الدفع في العيادة كاش أو فودافون كاش أو انستاباي.</div>`:'<div class="notice" style="background:#f0fdf4;border-color:#bbf7d0;color:#166534">حسابك سليم، مفيش مستحقات عليك ✅</div>'}
+    </div>
+    <div class="btnrow"><a class="btn" href="#/">حجز ميعاد جديد</a></div>
+  </div>`;
+}
+App.lookup=function(){
+  const ph=($('#mephone').value||'').trim();
+  if(!/^01[0-9]{9}$/.test(ph)){toast('رقم الموبايل لازم يكون 11 رقم ويبدأ بـ 01');return}
+  location.hash='#/me/'+ph;
+};
+// ---------- Admin ----------
+let adm={tab:'today',branch:'all',date:todayStr(),q:''};
+function aNav(){
+  const T=[['today','مواعيد اليوم'],['patients','الملفات'],['money','الخزينة'],['reports','التقارير']];
+  return `<div class="anav">${T.map(x=>`<a class="${adm.tab===x[0]?'on':''}" href="javascript:void(0)" onclick="App.atab('${x[0]}')">${x[1]}</a>`).join('')}</div>`;
+}
+App.atab=t=>{adm.tab=t;render()};
+function branchTabs(){
+  return `<div class="tabs">
+    <div class="tab ${adm.branch==='all'?'on':''}" onclick="App.abranch('all')">الفرعين</div>
+    ${db.branches.map(b=>`<div class="tab ${adm.branch===b.id?'on':''}" onclick="App.abranch('${b.id}')">${esc(b.short)}</div>`).join('')}
+  </div>`;
+}
+App.abranch=b=>{adm.branch=b;render()};
+App.adate=n=>{adm.date=addDays(adm.date,n);render()};
+App.adateSet=v=>{if(v)adm.date=v;render()};
+
+function vAdmin(){
+  let body='';
+  if(adm.tab==='today')body=vAdminToday();
+  else if(adm.tab==='patients')body=vAdminPatients();
+  else if(adm.tab==='money')body=vAdminMoney();
+  else body=vAdminReports();
+  return `<div class="wrap" style="padding-top:14px">
+    <div class="card" style="display:flex;align-items:center;gap:10px;margin-top:0">
+      <div style="font-size:26px">🦷</div>
+      <div><b>لوحة إدارة أسنانك</b><div class="mut">${fmtD(adm.tab==='today'||adm.tab==='money'?adm.date:todayStr())}</div></div>
+    </div>
+    ${aNav()}${body}
+  </div>`;
+}
+function apptCard(a){
+  const p=pat(a.patientId),s=svc(a.serviceId),d=doc(a.doctorId);
+  const acts=[];
+  if(a.status==='booked'){acts.push(`<button onclick="App.aStatus('${a.id}','confirmed')">تأكيد</button>`)}
+  if(a.status==='booked'||a.status==='confirmed'){
+    acts.push(`<button onclick="App.aComplete('${a.id}')">تسجيل الزيارة ✔</button>`);
+    acts.push(`<button onclick="App.aMove('${a.id}')">نقل</button>`);
+    acts.push(`<button class="danger" onclick="App.aStatus('${a.id}','noshow')">لم يحضر</button>`);
+    acts.push(`<button class="danger" onclick="App.aCancel('${a.id}')">إلغاء</button>`);
+  }
+  acts.push(`<button onclick="App.openPatient('${p.id}')">الملف</button>`);
+  return `<div class="appt">
+    <div class="tm">${fmtT(a.time)}</div>
+    <div class="inf">
+      <div class="nm">${esc(p.name)} <span class="badge b-${a.status}">${STATUS[a.status]}</span></div>
+      <div class="mut">${esc(s.name)} (${money(s.price)}) · ${esc(d.name)} · ${esc(brn(a.branch).short)}</div>
+      <div class="mut">${esc(p.phone)} · ${esc(a.code)}</div>
+      <div class="acts">${acts.join('')}</div>
+    </div>
+  </div>`;
+}
+function vAdminToday(){
+  const t=todayStr();
+  let list=db.appointments.filter(a=>a.date===adm.date&&a.status!=='cancelled');
+  if(adm.branch!=='all')list=list.filter(a=>a.branch===adm.branch);
+  list.sort((a,b)=>a.time.localeCompare(b.time));
+  const done=list.filter(a=>a.status==='completed').length;
+  const wait=list.filter(a=>['booked','confirmed'].includes(a.status)).length;
+  const ns=list.filter(a=>a.status==='noshow').length;
+  return `${branchTabs()}
+    <div class="dtnav">
+      <button onclick="App.adate(-1)">‹ السابق</button>
+      <span class="cur">${fmtD(adm.date)}${adm.date===t?' (اليوم)':''}</span>
+      <button onclick="App.adate(1)">التالي ›</button>
+      <input type="date" value="${adm.date}" onchange="App.adateSet(this.value)" style="width:auto;padding:6px">
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="v">${list.length}</div><div class="k">حجوزات اليوم</div></div>
+      <div class="stat"><div class="v">${wait}</div><div class="k">في الانتظار</div></div>
+      <div class="stat"><div class="v pos">${done}</div><div class="k">تمت</div></div>
+      <div class="stat"><div class="v ${ns?'neg':''}">${ns}</div><div class="k">لم يحضر</div></div>
+    </div>
+    <div class="btnrow" style="margin:4px 0 12px"><button class="btn" onclick="App.aNewAppt()">+ حجز ميعاد من الاستقبال</button></div>
+    ${list.length?list.map(apptCard).join(''):'<div class="card"><p class="mut">مفيش مواعيد في اليوم ده.</p></div>'}`;
+}
+App.aStatus=function(id,st){const a=appt(id);if(!a)return;a.status=st;save();render();toast(st==='noshow'?'سجلناها عدم حضور':'تم التحديث')};
+App.aCancel=function(id){if(!confirm('تأكيد إلغاء الميعاد؟'))return;const a=appt(id);a.status='cancelled';save();render();toast('تم الإلغاء')};
+App.openPatient=function(pid){adm.tab='patients';adm.q='';location.hash='#/admin/patient/'+pid};
+
+App.aComplete=function(id){
+  const a=appt(id);const p=pat(a.patientId);const s=svc(a.serviceId);
+  openModal(`<h3>تسجيل زيارة — ${esc(p.name)}</h3>
+    <p class="mut">${fmtD(a.date)} ${fmtT(a.time)} · ${esc(brn(a.branch).short)}</p>
+    <label>الخدمات اللي اتعملت (هتتحسب على حساب المريض)</label>
+    ${db.services.map(x=>`<label class="svc-pick"><input type="checkbox" class="cmp-svc" value="${x.id}" ${x.id===s.id?'checked':''}> <span>${esc(x.name)}</span> <span class="sp">${money(x.price)}</span></label>`).join('')}
+    <label>ملاحظة (اختياري)</label>
+    <input id="cmp-note" placeholder="مثال: السن العلوي الشمال">
+    <div class="btnrow">
+      <button class="btn" onclick="App.aCompleteSave('${id}')">حفظ الزيارة</button>
+      <button class="btn gray" onclick="App.closeModal()">إلغاء</button>
+    </div>`);
+};
+App.aCompleteSave=function(id){
+  const a=appt(id);
+  const items=$$('.cmp-svc').filter(c=>c.checked).map(c=>{const x=svc(c.value);return {serviceId:x.id,name:x.name,price:x.price}});
+  if(!items.length){toast('اختار خدمة واحدة على الأقل');return}
+  const total=items.reduce((s,x)=>s+x.price,0);
+  db.visits.push({id:uid('v'),patientId:a.patientId,appointmentId:a.id,branch:a.branch,date:a.date,items,total,note:($('#cmp-note').value||'').trim()});
+  a.status='completed';save();App.closeModal();render();toast('تم تسجيل الزيارة واتحسبت على حساب المريض');
+};
+App.aMove=function(id){
+  const a=appt(id);
+  openModal(`<h3>نقل ميعاد — ${esc(pat(a.patientId).name)}</h3>
+    <p class="mut">الميعاد الحالي: ${fmtD(a.date)} · ${fmtT(a.time)} · ${esc(brn(a.branch).short)}</p>
+    <label>اليوم الجديد</label>
+    <input type="date" id="mv-date" min="${todayStr()}" value="${a.date}" onchange="App.aMoveSlots('${id}')">
+    <div id="mv-slots"></div>
+    <div class="btnrow"><button class="btn gray" onclick="App.closeModal()">إلغاء</button></div>`);
+  setTimeout(()=>App.aMoveSlots(id),50);
+};
+let mvTime=null;
+App.aMoveSlots=function(id){
+  const a=appt(id);const d=$('#mv-date').value||a.date;mvTime=null;
+  const taken=takenSlots(a.branch,d).filter(tm=>!(d===a.date&&tm===a.time));
+  $('#mv-slots').innerHTML='<label>الميعاد الجديد</label><div class="slots">'+SLOT_TIMES.map(tm=>{
+    const tk=taken.includes(tm);
+    return `<div class="slot ${tk?'taken':''}" ${tk?'':`onclick="App.mvPick(this,'${tm}')"`}>${fmtT(tm)}</div>`;
+  }).join('')+`</div><div class="btnrow"><button class="btn" onclick="App.aMoveSave('${id}')">حفظ النقل</button></div>`;
+};
+App.mvPick=function(el,tm){$$('#mv-slots .slot').forEach(s=>s.classList.remove('on'));el.classList.add('on');mvTime=tm};
+App.aMoveSave=function(id){
+  const a=appt(id);const d=$('#mv-date').value;
+  if(!d||!mvTime){toast('اختار اليوم والميعاد الجديد');return}
+  a.date=d;a.time=mvTime;if(a.status==='noshow')a.status='booked';
+  save();App.closeModal();adm.date=d;render();toast('تم نقل الميعاد');
+};
+App.aNewAppt=function(){
+  const br=adm.branch==='all'?'smouha':adm.branch;
+  openModal(`<h3>حجز ميعاد من الاستقبال</h3>
+    <label>الفرع</label>
+    <select id="na-branch" onchange="App.naSlots()">${db.branches.map(b=>`<option value="${b.id}" ${b.id===br?'selected':''}>${esc(b.name)}</option>`).join('')}</select>
+    <label>اسم المريض</label><input id="na-name" placeholder="الاسم بالكامل">
+    <label>رقم الموبايل</label><input id="na-phone" inputmode="numeric" maxlength="11" placeholder="01xxxxxxxxx">
+    <label>الخدمة</label>
+    <select id="na-svc">${db.services.map(s=>`<option value="${s.id}">${esc(s.name)} — ${money(s.price)}</option>`).join('')}</select>
+    <label>الدكتور</label>
+    <select id="na-doc"></select>
+    <label>اليوم</label>
+    <input type="date" id="na-date" min="${todayStr()}" value="${adm.date>=todayStr()?adm.date:todayStr()}" onchange="App.naSlots()">
+    <div id="na-slots"></div>
+    <div class="btnrow"><button class="btn" onclick="App.aNewApptSave()">حفظ الحجز</button><button class="btn gray" onclick="App.closeModal()">إلغاء</button></div>`);
+  setTimeout(()=>App.naSlots(),50);
+};
+let naTime=null;
+App.naSlots=function(){
+  naTime=null;const br=$('#na-branch').value;
+  $('#na-doc').innerHTML='<option value="any">أي دكتور</option>'+db.doctors.filter(d=>d.branch===br).map(d=>`<option value="${d.id}">${esc(d.name)}</option>`).join('');
+  const d=$('#na-date').value;const taken=takenSlots(br,d);
+  $('#na-slots').innerHTML='<label>الميعاد</label><div class="slots">'+SLOT_TIMES.map(tm=>{
+    const tk=taken.includes(tm);
+    return `<div class="slot ${tk?'taken':''}" ${tk?'':`onclick="App.naPick(this,'${tm}')"`}>${fmtT(tm)}</div>`;
+  }).join('')+'</div>';
+};
+App.naPick=function(el,tm){$$('#na-slots .slot').forEach(s=>s.classList.remove('on'));el.classList.add('on');naTime=tm};
+App.aNewApptSave=function(){
+  const name=($('#na-name').value||'').trim();const phone=($('#na-phone').value||'').trim();
+  const br=$('#na-branch').value;const sv=$('#na-svc').value;const d=$('#na-date').value;
+  if(name.length<5){toast('اكتب الاسم بالكامل');return}
+  if(!/^01[0-9]{9}$/.test(phone)){toast('رقم موبايل غلط');return}
+  if(!d||!naTime){toast('اختار اليوم والميعاد');return}
+  let p=db.patients.find(x=>x.phone===phone);
+  if(!p){p={id:uid('p'),name,phone,created:todayStr()};db.patients.push(p)}else{p.name=name}
+  let docId=$('#na-doc').value;if(docId==='any')docId=db.doctors.find(x=>x.branch===br).id;
+  const code='ASN-'+(1000+db.appointments.length+Math.floor(Math.random()*9)+1);
+  db.appointments.push({id:uid('a'),code,patientId:p.id,branch:br,doctorId:docId,serviceId:sv,date:d,time:naTime,status:'confirmed'});
+  save();App.closeModal();adm.date=d;render();toast('اتحجز الميعاد '+code);
+};
+// ---------- Admin: patients, money, reports ----------
+function vAdminPatients(){
+  const q=adm.q.trim();
+  let list=db.patients.slice();
+  if(q)list=list.filter(p=>p.name.includes(q)||p.phone.includes(q));
+  list.sort((a,b)=>a.name.localeCompare(b.name,'ar'));
+  return `<div class="card">
+      <h3>ملفات المرضى (${db.patients.length})</h3>
+      <input placeholder="ابحث بالاسم أو رقم الموبايل…" value="${esc(adm.q)}" oninput="App.pq(this.value)">
+    </div>
+    ${list.slice(0,40).map(p=>{const tt=patientTotals(p.id);return `
+      <a class="appt" style="cursor:pointer" href="#/admin/patient/${p.id}">
+        <div class="tm">👤</div>
+        <div class="inf">
+          <div class="nm">${esc(p.name)}</div>
+          <div class="mut">${esc(p.phone)} · زيارات: ${db.visits.filter(v=>v.patientId===p.id).length}</div>
+          <div class="mut">مدفوع <span class="pos">${money(tt.paid)}</span> · متبقي <span class="${tt.rem>0?'neg':'pos'}">${money(tt.rem)}</span></div>
+        </div>
+      </a>`}).join('')||'<div class="card"><p class="mut">لا نتائج.</p></div>'}`;
+}
+App.pq=v=>{adm.q=v;const el=$('#plist');if(el)el.innerHTML=vAdminPatientsList();renderKeep()};
+function renderKeep(){ /* re-render list only via full render but keep focus simple */
+  const val=adm.q;render();const inp=document.querySelector('input[placeholder^="ابحث"]');if(inp){inp.focus();inp.setSelectionRange(inp.value.length,inp.value.length)}
+}
+function vAdminPatientFile(pid){
+  const p=pat(pid);if(!p)return vAdminPatients();
+  const tt=patientTotals(pid);
+  const aps=db.appointments.filter(a=>a.patientId===pid).sort((a,b)=>(b.date+b.time).localeCompare(a.date+a.time));
+  const vs=db.visits.filter(v=>v.patientId===pid).sort((a,b)=>b.date.localeCompare(a.date));
+  const pays=db.payments.filter(x=>x.patientId===pid).sort((a,b)=>b.date.localeCompare(a.date));
+  return `<a href="javascript:void(0)" onclick="App.atab('patients');location.hash='#/admin'" class="mut">→ كل المرضى</a>
+    <div class="card">
+      <h3>${esc(p.name)}</h3>
+      <div class="mut">${esc(p.phone)} · عميل من ${fmtD(p.created)}</div>
+      <div class="stats">
+        <div class="stat"><div class="v">${money(tt.treat)}</div><div class="k">إجمالي العلاج</div></div>
+        <div class="stat"><div class="v pos">${money(tt.paid)}</div><div class="k">المدفوع</div></div>
+        <div class="stat"><div class="v ${tt.rem>0?'neg':'pos'}">${money(tt.rem)}</div><div class="k">المتبقي</div></div>
+      </div>
+      <div class="btnrow">
+        <button class="btn sm" onclick="App.payModal('${p.id}')">تسجيل دفعة</button>
+        <button class="btn sm gray" onclick="App.aNewApptFor('${p.id}')">+ ميعاد جديد</button>
+      </div>
+    </div>
+    <div class="card"><h3>المواعيد</h3>
+      ${aps.length?aps.map(a=>`<div class="kv"><span>${fmtD(a.date)} ${fmtT(a.time)} · ${esc(svc(a.serviceId).name)} · ${esc(brn(a.branch).short)} <span class="mut">${esc(a.code)}</span></span><span class="badge b-${a.status}">${STATUS[a.status]}</span></div>`).join(''):'<p class="mut">لا مواعيد.</p>'}
+    </div>
+    <div class="card"><h3>الزيارات والعلاج</h3>
+      ${vs.length?vs.map(v=>`
+        <div style="border-bottom:1px dashed var(--line);padding:8px 0">
+          <div class="kv"><span><b>${fmtD(v.date)}</b> · ${esc(brn(v.branch).short)}</span><b>${money(v.total)}</b></div>
+          ${v.items.map(it=>`<div class="mut" style="padding-inline-start:10px">• ${esc(it.name)} — ${money(it.price)}</div>`).join('')}
+          ${v.note?`<div class="mut" style="padding-inline-start:10px">📝 ${esc(v.note)}</div>`:''}
+        </div>`).join(''):'<p class="mut">لا زيارات.</p>'}
+    </div>
+    <div class="card"><h3>المدفوعات</h3>
+      ${pays.length?pays.map(x=>`<div class="kv"><span>${fmtD(x.date)} · ${esc(x.method)} · ${esc(brn(x.branch).short)}</span><b class="pos">${money(x.amount)}</b></div>`).join(''):'<p class="mut">لا مدفوعات.</p>'}
+    </div>`;
+}
+App.payModal=function(pid,defBranch){
+  const p=pat(pid);const tt=patientTotals(pid);
+  openModal(`<h3>تسجيل دفعة — ${esc(p.name)}</h3>
+    <p class="mut">المتبقي عليه: <b class="neg">${money(tt.rem)}</b></p>
+    <label>المبلغ (ج.م)</label>
+    <input id="pay-amt" type="number" min="1" step="any" value="${tt.rem>0?tt.rem:''}">
+    <label>طريقة الدفع</label>
+    <select id="pay-method"><option>كاش</option><option>فودافون كاش</option><option>انستاباي</option><option>بطاقة بنكية</option></select>
+    <label>الفرع</label>
+    <select id="pay-branch">${db.branches.map(b=>`<option value="${b.id}" ${(defBranch||(adm.branch!=='all'?adm.branch:'smouha'))===b.id?'selected':''}>${esc(b.name)}</option>`).join('')}</select>
+    <div class="btnrow"><button class="btn" onclick="App.paySave('${p.id}')">حفظ الدفعة</button><button class="btn gray" onclick="App.closeModal()">إلغاء</button></div>`);
+};
+App.paySave=function(pid){
+  const amt=Number($('#pay-amt').value);
+  if(!(amt>0)){toast('اكتب مبلغ صحيح');return}
+  db.payments.push({id:uid('pay'),patientId:pid,visitId:null,branch:$('#pay-branch').value,date:todayStr(),amount:amt,method:$('#pay-method').value});
+  save();App.closeModal();render();toast('اتسجلت الدفعة: '+money(amt));
+};
+App.aNewApptFor=function(pid){
+  const p=pat(pid);App.aNewAppt();
+  setTimeout(()=>{const n=$('#na-name'),ph=$('#na-phone');if(n)n.value=p.name;if(ph)ph.value=p.phone},80);
+};
+
+function vAdminMoney(){
+  const d=adm.date;
+  let pays=db.payments.filter(x=>x.date===d);
+  let exps=db.expenses.filter(x=>x.date===d);
+  if(adm.branch!=='all'){pays=pays.filter(x=>x.branch===adm.branch);exps=exps.filter(x=>x.branch===adm.branch)}
+  const inc=pays.reduce((s,x)=>s+x.amount,0),exp=exps.reduce((s,x)=>s+x.amount,0);
+  return `${branchTabs()}
+    <div class="dtnav">
+      <button onclick="App.adate(-1)">‹ السابق</button>
+      <span class="cur">${fmtD(d)}</span>
+      <button onclick="App.adate(1)">التالي ›</button>
+      <input type="date" value="${d}" onchange="App.adateSet(this.value)" style="width:auto;padding:6px">
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="v pos">${money(inc)}</div><div class="k">إيراد اليوم</div></div>
+      <div class="stat"><div class="v neg">${money(exp)}</div><div class="k">مصروفات اليوم</div></div>
+      <div class="stat"><div class="v ${inc-exp>=0?'pos':'neg'}">${money(inc-exp)}</div><div class="k">صافي اليوم</div></div>
+    </div>
+    <div class="card">
+      <h3>إيرادات اليوم (${pays.length})</h3>
+      ${pays.length?pays.map(x=>{const p=pat(x.patientId);return `<div class="kv"><span>${esc(p?p.name:'—')} · ${esc(x.method)} · ${esc(brn(x.branch).short)}</span><b class="pos">${money(x.amount)}</b></div>`}).join(''):'<p class="mut">لا إيرادات مسجلة اليوم.</p>'}
+    </div>
+    <div class="card">
+      <h3>مصروفات اليوم (${exps.length})</h3>
+      ${exps.length?exps.map(x=>`<div class="kv"><span>${esc(x.title)} · <span class="mut">${esc(x.cat)} · ${esc(brn(x.branch).short)}</span></span><b class="neg">${money(x.amount)}</b></div>`).join(''):'<p class="mut">لا مصروفات اليوم.</p>'}
+      <div class="btnrow"><button class="btn sm red" onclick="App.expModal()">+ تسجيل مصروف</button></div>
+    </div>`;
+}
+App.expModal=function(){
+  openModal(`<h3>تسجيل مصروف</h3>
+    <label>البيان</label><input id="exp-title" placeholder="مثال: مستهلكات حشو">
+    <label>المبلغ (ج.م)</label><input id="exp-amt" type="number" min="1" step="any">
+    <label>التصنيف</label>
+    <select id="exp-cat"><option>مستهلكات</option><option>معمل</option><option>رواتب</option><option>إيجار</option><option>مرافق</option><option>صيانة</option><option>أخرى</option></select>
+    <label>الفرع</label>
+    <select id="exp-branch">${db.branches.map(b=>`<option value="${b.id}" ${(adm.branch!=='all'?adm.branch:'smouha')===b.id?'selected':''}>${esc(b.name)}</option>`).join('')}</select>
+    <label>التاريخ</label><input type="date" id="exp-date" value="${adm.date}">
+    <div class="btnrow"><button class="btn" onclick="App.expSave()">حفظ</button><button class="btn gray" onclick="App.closeModal()">إلغاء</button></div>`);
+};
+App.expSave=function(){
+  const title=($('#exp-title').value||'').trim();const amt=Number($('#exp-amt').value);const dt=$('#exp-date').value||todayStr();
+  if(title.length<3){toast('اكتب بيان المصروف');return}
+  if(!(amt>0)){toast('اكتب مبلغ صحيح');return}
+  db.expenses.push({id:uid('e'),branch:$('#exp-branch').value,date:dt,title,amount:amt,cat:$('#exp-cat').value});
+  save();App.closeModal();adm.date=dt;render();toast('اتسجل المصروف');
+};
+
+let rep={preset:'7',from:addDays(todayStr(),-6),to:todayStr()};
+function vAdminReports(){
+  const inR=x=>x.date>=rep.from&&x.date<=rep.to;
+  const rows=db.branches.map(b=>{
+    const aps=db.appointments.filter(a=>a.branch===b.id&&inR(a)&&a.status!=='cancelled');
+    const comp=aps.filter(a=>a.status==='completed').length;
+    const ns=aps.filter(a=>a.status==='noshow').length;
+    const pays=db.payments.filter(x=>x.branch===b.id&&inR(x)).reduce((s,x)=>s+x.amount,0);
+    const exps=db.expenses.filter(x=>x.branch===b.id&&inR(x)).reduce((s,x)=>s+x.amount,0);
+    return {b,book:aps.length,comp,ns,pays,exps,net:pays-exps};
+  });
+  const tot={book:rows.reduce((s,r)=>s+r.book,0),comp:rows.reduce((s,r)=>s+r.comp,0),ns:rows.reduce((s,r)=>s+r.ns,0),pays:rows.reduce((s,r)=>s+r.pays,0),exps:rows.reduce((s,r)=>s+r.exps,0),net:rows.reduce((s,r)=>s+r.net,0)};
+  const nsRate=tot.book?Math.round(tot.ns/tot.book*100):0;
+  return `<div class="card">
+      <h3>تقرير الفترة</h3>
+      <div class="tabs" style="margin:8px 0">
+        ${[['0','اليوم'],['7','آخر ٧ أيام'],['30','آخر ٣٠ يوم']].map(x=>`<div class="tab ${rep.preset===x[0]?'on':''}" onclick="App.repPreset('${x[0]}')">${x[1]}</div>`).join('')}
+      </div>
+      <div class="dtnav">
+        <input type="date" value="${rep.from}" onchange="App.repSet('from',this.value)" style="width:auto;padding:6px">
+        <span class="mut">لـ</span>
+        <input type="date" value="${rep.to}" onchange="App.repSet('to',this.value)" style="width:auto;padding:6px">
+      </div>
+    </div>
+    <div class="tblwrap"><table>
+      <tr><th>الفرع</th><th>حجوزات</th><th>تمت</th><th>لم يحضر</th><th>إيراد</th><th>مصروفات</th><th>الصافي</th></tr>
+      ${rows.map(r=>`<tr><td>${esc(r.b.short)}</td><td>${r.book}</td><td>${r.comp}</td><td>${r.ns}</td><td class="pos">${money(r.pays)}</td><td class="neg">${money(r.exps)}</td><td class="${r.net>=0?'pos':'neg'}">${money(r.net)}</td></tr>`).join('')}
+      <tr style="font-weight:800;background:#f8fafc"><td>الإجمالي</td><td>${tot.book}</td><td>${tot.comp}</td><td>${tot.ns} (${nsRate}%)</td><td class="pos">${money(tot.pays)}</td><td class="neg">${money(tot.exps)}</td><td class="${tot.net>=0?'pos':'neg'}">${money(tot.net)}</td></tr>
+    </table></div>
+    <div class="stats">
+      <div class="stat"><div class="v pos">${money(tot.pays)}</div><div class="k">إيراد الفترة</div></div>
+      <div class="stat"><div class="v neg">${money(tot.exps)}</div><div class="k">مصروفات الفترة</div></div>
+      <div class="stat"><div class="v ${tot.net>=0?'pos':'neg'}">${money(tot.net)}</div><div class="k">صافي الفترة</div></div>
+      <div class="stat"><div class="v">${nsRate}%</div><div class="k">نسبة عدم الحضور</div></div>
+    </div>`;
+}
+App.repPreset=function(p){rep.preset=p;const t=todayStr();rep.to=t;rep.from=p==='0'?t:addDays(t,-(Number(p)-1));render()};
+App.repSet=function(k,v){if(!v)return;rep[k]=v;rep.preset='';render()};
+// ---------- Router ----------
+function adminShell(body){
+  return `<div class="wrap" style="padding-top:14px">
+    <div class="card" style="display:flex;align-items:center;gap:10px;margin-top:0">
+      <div style="font-size:26px">🦷</div>
+      <div><b>لوحة إدارة أسنانك</b><div class="mut">${fmtD(todayStr())}</div></div>
+    </div>
+    ${aNav()}${body}
+  </div>`;
+}
+function render(){
+  const h=location.hash||'#/';
+  const app=$('#app');
+  let html='';
+  if(h==='#/'||h==='#'||h==='')html=vHome();
+  else if(h.indexOf('#/book/')===0)html=vBook(h.split('/')[2]);
+  else if(h.indexOf('#/done/')===0)html=vDone(h.split('/')[2]);
+  else if(h==='#/me')html=vMe();
+  else if(h.indexOf('#/me/')===0)html=vMe(decodeURIComponent(h.split('/')[2]));
+  else if(h==='#/admin')html=vAdmin();
+  else if(h.indexOf('#/admin/patient/')===0){adm.tab='patients';html=adminShell(vAdminPatientFile(h.split('/')[3]))}
+  else html=vHome();
+  app.innerHTML=html;
+}
+function route(){render();window.scrollTo(0,0)}
+window.addEventListener('hashchange',route);
+render();
+</script>
+</body>
+</html>
